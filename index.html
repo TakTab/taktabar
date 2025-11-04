@@ -1,312 +1,338 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دنیای جادویی واقعیت افزوده</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background: linear-gradient(135deg, #a6e3ff 0%, #ffc6e9 100%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            overflow-x: hidden;
-        }
-        
-        .container {
-            background-color: rgba(255, 255, 255, 0.9);
-            border-radius: 25px;
-            padding: 40px 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-            max-width: 600px;
-            width: 100%;
-            text-align: center;
-            border: 8px solid #ff9ed8;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .container::before {
-            content: "";
-            position: absolute;
-            top: -50px;
-            right: -50px;
-            width: 100px;
-            height: 100px;
-            background: #ff6bb5;
-            border-radius: 50%;
-            opacity: 0.2;
-        }
-        
-        .container::after {
-            content: "";
-            position: absolute;
-            bottom: -30px;
-            left: -30px;
-            width: 80px;
-            height: 80px;
-            background: #ff9ed8;
-            border-radius: 50%;
-            opacity: 0.2;
-        }
-        
-        h1 {
-            color: #ff4a8d;
-            margin-bottom: 25px;
-            font-size: 1.8rem;
-            line-height: 1.5;
-            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.8);
-            position: relative;
-            z-index: 1;
-        }
-        
-        .instruction {
-            background-color: #fff9c4;
-            padding: 15px;
-            border-radius: 15px;
-            margin-bottom: 30px;
-            border: 3px dashed #ffd166;
-            font-size: 1.1rem;
-            color: #8a6d3b;
-            line-height: 1.6;
-        }
-        
-        .button-container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            margin-top: 20px;
-        }
-        
-        .btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 18px 25px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-size: 1.4rem;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
-            position: relative;
-            overflow: hidden;
-            border: none;
-            cursor: pointer;
-        }
-        
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2);
-        }
-        
-        .btn:active {
-            transform: translateY(4px);
-            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
-        }
-        
-        .btn-rabbit {
-            background: linear-gradient(to right, #ff9ed8, #ff6bb5);
-            color: white;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
-        }
-        
-        .btn-spider {
-            background: linear-gradient(to right, #ff6b6b, #ff4040);
-            color: white;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
-        }
-        
-        .btn-icon {
-            margin-left: 10px;
-            font-size: 1.6rem;
-        }
-        
-        .floating-elements {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-        }
-        
-        .floating-element {
-            position: absolute;
-            font-size: 2rem;
-            opacity: 0.2;
-            animation: float 8s infinite ease-in-out;
-        }
-        
-        .floating-element:nth-child(1) {
-            top: 10%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-        
-        .floating-element:nth-child(2) {
-            top: 20%;
-            right: 15%;
-            animation-delay: 1s;
-        }
-        
-        .floating-element:nth-child(3) {
-            bottom: 15%;
-            left: 20%;
-            animation-delay: 2s;
-        }
-        
-        .floating-element:nth-child(4) {
-            bottom: 25%;
-            right: 10%;
-            animation-delay: 3s;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(10deg); }
-        }
-        
-        .bubbles {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-        }
-        
-        .bubble {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.6);
-            border-radius: 50%;
-            animation: bubble-float 15s infinite ease-in-out;
-        }
-        
-        @keyframes bubble-float {
-            0% { transform: translateY(100vh) scale(0); opacity: 0; }
-            10% { opacity: 0.7; }
-            90% { opacity: 0.5; }
-            100% { transform: translateY(-100px) scale(1.2); opacity: 0; }
-        }
-        
-        .ripple {
-            position: absolute;
-            border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.7);
-            transform: scale(0);
-            animation: ripple-animation 0.6s linear;
-        }
-        
-        @keyframes ripple-animation {
-            to {
-                transform: scale(4);
-                opacity: 0;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .container {
-                padding: 30px 20px;
-            }
-            
-            h1 {
-                font-size: 1.5rem;
-            }
-            
-            .btn {
-                font-size: 1.2rem;
-                padding: 15px 20px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: white;
+    }
+
+    #instruction-text {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+      text-align: center;
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 8px 16px;
+      border-radius: 8px;
+      z-index: 10;
+      animation: pulse 2s infinite;
+      width: 80%;
+      max-width: 300px;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.7; }
+      50% { opacity: 1; }
+      100% { opacity: 0.7; }
+    }
+
+    #close-button {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: rgba(255, 255, 255, 0.3);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      z-index: 10000;
+      display: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    #taktab-button {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: rgba(255, 0, 0, 0.8);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 25px;
+      z-index: 10000;
+      display: none;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(255, 0, 4, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    #taktab-button:hover {
+      background-color: rgba(255, 0, 0, 0.9);
+      transform: translateX(-50%) scale(1.05);
+    }
+
+    .model-container {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      background: transparent !important;
+      touch-action: none;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      --poster-color: transparent;
+      background: transparent !important; 
+    }
+
+    .a-canvas {
+      z-index: 1;
+    }
+
+    #audio-control {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background-color: rgba(255, 255, 255, 0.3);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+    }
+
+    .mindar-ui-overlay,
+    .mindar-ui-scanning,
+    .mindar-ui-overlay.hidden,
+    .mindar-ui-scanning.hidden {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      display: none !important;
+    }
+
+    #scanner-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    #scanner-frame {
+      width: 250px;
+      height: 250px;
+      border: 2px solid white;
+      position: relative;
+      border-radius: 12px;
+    }
+
+    #scan-line {
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, #00ffcc, transparent);
+      top: 0;
+      animation: scan 2s linear infinite;
+      box-shadow: 0 0 8px #00ffcc;
+    }
+
+    @keyframes scan {
+      0% { top: 0; }
+      100% { top: 100%; }
+    }
+
+    .scanner-corner {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #00ffcc;
+    }
+
+    .corner-tl {
+      top: -2px;
+      left: -2px;
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .corner-tr {
+      top: -2px;
+      right: -2px;
+      border-left: none;
+      border-bottom: none;
+    }
+
+    .corner-bl {
+      bottom: -2px;
+      left: -2px;
+      border-right: none;
+      border-top: none;
+    }
+
+    .corner-br {
+      bottom: -2px;
+      right: -2px;
+      border-left: none;
+      border-top: none;
+    }
+  </style>
 </head>
 <body>
-    <div class="bubbles" id="bubbles"></div>
-    
-    <div class="container">
-        <div class="floating-elements">
-            <div class="floating-element">🐰</div>
-            <div class="floating-element">🕷️</div>
-            <div class="floating-element">🌟</div>
-            <div class="floating-element">✨</div>
-        </div>
-        
-        <h1>برای دیدن مدل‌های واقعیت افزوده مورد نظر، روی اسم شخصیت مورد نظرتان کلیک کنید</h1>
-        
-        <div class="instruction">
-            شخصیت مورد علاقه خود را انتخاب کنید و وارد دنیای جادویی واقعیت افزوده شوید!
-        </div>
-        
-        <div class="button-container">
-            <a href="https://taktab.github.io/mymelodytaktab/" class="btn btn-rabbit">
-                <span class="btn-icon">🐰</span>
-                مای ملودی
-            </a>
-            <a href="https://taktab.github.io/spidertaktab/" class="btn btn-spider">
-                <span class="btn-icon">🕷️</span>
-                مرد عنکبوتی
-            </a>
-        </div>
-    </div>
 
-    <script>
-        function createBubbles() {
-            const bubblesContainer = document.getElementById('bubbles');
-            const bubbleCount = 15;
-            
-            for (let i = 0; i < bubbleCount; i++) {
-                const bubble = document.createElement('div');
-                bubble.classList.add('bubble');
-                
-                const size = Math.random() * 40 + 10;
-                bubble.style.width = `${size}px`;
-                bubble.style.height = `${size}px`;
-                
-                bubble.style.left = `${Math.random() * 100}%`;
-                
-                const delay = Math.random() * 15;
-                const duration = Math.random() * 10 + 10;
-                bubble.style.animationDelay = `${delay}s`;
-                bubble.style.animationDuration = `${duration}s`;
-                
-                bubblesContainer.appendChild(bubble);
-            }
-        }
+  <div id="instruction-text">لطفا دوربین را مقابل لوگو قرار دهید</div>
+
+  <div id="scanner-overlay">
+    <div id="scanner-frame">
+      <div id="scan-line"></div>
+      <div class="scanner-corner corner-tl"></div>
+      <div class="scanner-corner corner-tr"></div>
+      <div class="scanner-corner corner-bl"></div>
+      <div class="scanner-corner corner-br"></div>
+    </div>
+  </div>
+
+  <div class="model-container" id="model-container">
+    <model-viewer
+      id="icecream-model"
+      src="spiderman_-_mma_kick.glb"
+      autoplay
+      animation-name="Take 001"
+      environment-image="legacy"
+      exposure="1.2"
+      camera-orbit="0deg 90deg 105%"
+      field-of-view="10deg"
+      disable-zoom
+      interaction-prompt="none"
+      auto-rotate
+      auto-rotate-delay="0"
+      rotation-per-second="30deg">
+    </model-viewer>
+  </div>
+
+  <a-scene mindar-image="imageTargetSrc: target.mind;"
+           uiLoading: false; uiScanning: true; uiError: false;
+           color-space="sRGB"
+           renderer="colorManagement: true, physicallyCorrectLights"
+           vr-mode-ui="enabled: false"
+           device-orientation-permission-ui="enabled: false">
+    <a-assets>
+      <a-asset-item id="icecream" src="spiderman_-_mma_kick.glb"></a-asset-item>
+      <audio id="background-music" src="spi.mp3" preload="auto"></audio>
+    </a-assets>
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <a-entity mindar-image-target="targetIndex: 0">
+      <a-gltf-model rotation="0 0 0" position="0 0 0.1" scale="0.008 0.008 0.008" src="#icecream" visible="false"></a-gltf-model>
+    </a-entity>
+  </a-scene>
+
+  <button id="close-button">بستن مدل</button>
+  <button id="taktab-button">برای اطلاعات بیشتر کلیک کنید</button>
+  <button id="audio-control">♪</button>
+
+  <script>
+    const scene = document.querySelector('a-scene');
+    const modelContainer = document.getElementById('model-container');
+    const closeButton = document.getElementById('close-button');
+    const taktabButton = document.getElementById('taktab-button');
+    const instructionText = document.getElementById('instruction-text');
+    const scannerOverlay = document.getElementById('scanner-overlay');
+    const modelViewer = document.getElementById('icecream-model');
+    const audioControl = document.getElementById('audio-control');
+    let modelShown = false;
+    let taktabTimer = null;
+    
+    const backgroundMusic = document.getElementById('background-music');
+    backgroundMusic.volume = 0.5; 
+    
+    audioControl.style.display = 'none';
+
+    scene.addEventListener('targetFound', () => {
+      if (!modelShown) {
+        modelShown = true;
+        modelContainer.style.display = 'block';
+        closeButton.style.display = 'block';
+        instructionText.style.display = 'none';
+        scannerOverlay.style.display = 'none'; 
+        modelViewer.autoRotate = true;
         
-        window.addEventListener('load', createBubbles);
-        
-        document.querySelectorAll('.btn').forEach(button => {
-            button.addEventListener('click', function(e) {
-                const ripple = document.createElement('span');
-                const rect = this.getBoundingClientRect();
-                const size = Math.max(rect.width, rect.height);
-                const x = e.clientX - rect.left - size / 2;
-                const y = e.clientY - rect.top - size / 2;
-                
-                ripple.style.width = ripple.style.height = `${size}px`;
-                ripple.style.left = `${x}px`;
-                ripple.style.top = `${y}px`;
-                ripple.classList.add('ripple');
-                
-                this.appendChild(ripple);
-                
-                setTimeout(() => {
-                    ripple.remove();
-                }, 600);
-            });
+        backgroundMusic.play().catch(e => {
+          console.log("خطا در پخش خودکار صدا: ", e);
         });
-    </script>
+        
+        audioControl.style.display = 'flex';
+        
+        taktabTimer = setTimeout(() => {
+          taktabButton.style.display = 'block';
+        }, 7000);
+        
+        document.querySelectorAll('.mindar-ui-overlay, .mindar-ui-scanning').forEach(el => {
+          el.style.display = 'none';
+          el.style.opacity = '0';
+          el.style.visibility = 'hidden';
+        });
+      }
+    });
+
+    closeButton.addEventListener('click', () => {
+      modelContainer.style.display = 'none';
+      closeButton.style.display = 'none';
+      taktabButton.style.display = 'none';
+      instructionText.style.display = 'block';
+      scannerOverlay.style.display = 'flex'; 
+      modelShown = false;
+      modelViewer.autoRotate = false;
+      
+      if (taktabTimer) {
+        clearTimeout(taktabTimer);
+        taktabTimer = null;
+      }
+      
+      backgroundMusic.pause();
+      backgroundMusic.currentTime = 0;
+      
+      audioControl.style.display = 'none';
+    });
+    
+    taktabButton.addEventListener('click', () => {
+      window.open('landing.html', '_blank');
+    });
+    
+    let isMuted = false;
+    audioControl.addEventListener('click', () => {
+      if (isMuted) {
+        backgroundMusic.volume = 0.5;
+        audioControl.textContent = '♪';
+        isMuted = false;
+      } else {
+        backgroundMusic.volume = 0;
+        audioControl.textContent = '🔇';
+        isMuted = true;
+      }
+    });
+  </script>
 </body>
 </html>
